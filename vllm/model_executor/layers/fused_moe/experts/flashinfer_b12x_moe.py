@@ -22,6 +22,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
 )
 from vllm.platforms import current_platform
 from vllm.utils.flashinfer import (
+    flashinfer_b12x_fused_moe,
     flashinfer_convert_sf_to_mma_layout,
     has_flashinfer_b12x_moe,
 )
@@ -275,6 +276,26 @@ class FlashInferB12xExperts(mk.FusedMoEExpertsModular):
         assert self.w1_sf_mma is not None and self.w2_sf_mma is not None, (
             "process_weights_after_loading must run before FlashInferB12xExperts.apply"
         )
+
+        if activation == MoEActivation.SILU:
+            flashinfer_b12x_fused_moe(
+                x=hidden_states,
+                token_selected_experts=topk_ids.to(torch.int32),
+                token_final_scales=topk_weights,
+                w1_weight=w1,
+                w1_weight_sf=self.w1_sf_mma,
+                w1_alpha=self.g1_alphas,
+                fc2_input_scale=self._fc2_input_scale,
+                w2_weight=w2,
+                w2_weight_sf=self.w2_sf_mma,
+                w2_alpha=self.g2_alphas,
+                num_experts=global_num_experts,
+                top_k=topk_ids.shape[1],
+                num_local_experts=self.num_local_experts,
+                output_dtype=self.out_dtype,
+                output=output,
+            )
+            return
 
         self._ensure_wrapper()
         wrapper = self._wrapper
