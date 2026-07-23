@@ -1,0 +1,37 @@
+Source: pr-48698-sm120-validation/78388ad4a/base-control.log
+Source timestamp: 07-22 16:08:55
+Sanitization: local roots and PIDs normalized; duplicate traceback frames omitted.
+
+[Worker_TP0] flashinfer_b12x_moe.py:279, in apply
+    self._ensure_wrapper()
+[Worker_TP0] flashinfer_b12x_moe.py:237, in _ensure_wrapper
+    self._wrapper = B12xMoEWrapper(
+[Worker_TP0] flashinfer/fused_moe/cute_dsl/b12x_moe.py:354, in __init__
+    self._allocate_buffers()
+[Worker_TP0] flashinfer/fused_moe/cute_dsl/b12x_moe.py:410, in _allocate_buffers
+    self._static_workspace = allocate_sm120_moe_workspace(
+[Worker_TP0] moe_dispatch.py:327, in allocate_sm120_static_workspace
+    packed_input_scale=torch.empty(
+[Worker_TP0] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate
+20.00 MiB. GPU 0 has a total capacity of 15.52 GiB of which 14.00 MiB is
+free. Including non-PyTorch memory, this process has 15.49 GiB memory in use.
+Of the allocated memory 15.01 GiB is allocated by PyTorch, and 65.64 MiB is
+reserved by PyTorch but unallocated.
+
+[Worker_TP1] flashinfer_b12x_moe.py:279, in apply
+    self._ensure_wrapper()
+[Worker_TP1] flashinfer_b12x_moe.py:237, in _ensure_wrapper
+    self._wrapper = B12xMoEWrapper(
+[Worker_TP1] flashinfer/fused_moe/cute_dsl/b12x_moe.py:354, in __init__
+    self._allocate_buffers()
+[Worker_TP1] flashinfer/fused_moe/cute_dsl/b12x_moe.py:410, in _allocate_buffers
+    self._static_workspace = allocate_sm120_moe_workspace(
+[Worker_TP1] moe_dispatch.py:308, in allocate_sm120_static_workspace
+    packed_input = torch.empty(
+[Worker_TP1] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate
+160.00 MiB. GPU 1 has a total capacity of 15.51 GiB of which 109.62 MiB is
+free. Including non-PyTorch memory, this process has 15.37 GiB memory in use.
+Of the allocated memory 14.85 GiB is allocated by PyTorch, and 96.89 MiB is
+reserved by PyTorch but unallocated.
+
+[EngineCore] EngineCore failed to start.

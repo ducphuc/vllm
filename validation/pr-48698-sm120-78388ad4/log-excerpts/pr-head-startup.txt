@@ -1,0 +1,20 @@
+Source: pr-48698-sm120-validation/78388ad4a/pr-head-server.log
+Sanitization: hostname, PIDs, and repetitive backend candidate lists omitted.
+
+07-22 16:11:33 [NCCL rank 0] Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM
+07-22 16:11:33 [NCCL rank 1] Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM
+07-22 16:11:33 [Worker_TP0] Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+07-22 16:11:33 [Worker_TP0] Using 'FLASHINFER_B12X' NvFp4 MoE backend
+07-22 16:11:53 [Worker_TP0] Model loading took 10.31 GiB memory and 20.378412 seconds
+07-22 16:16:43 [EngineCore] GPU KV cache size: 484,569 tokens
+07-22 16:16:43 [EngineCore] Maximum concurrency for 262,144 tokens per request: 1.85x
+07-22 16:17:04 [Worker_TP0] Graph capturing finished in 2 secs, took 0.45 GiB
+[APIServer] Application startup complete.
+
+Source: pr-48698-sm120-validation/78388ad4a/memory-analysis.md
+Primary clean-cache request steady memory:
+  GPU 0: 14,821.0 MiB used, approximately 1,490.0 MiB free
+  GPU 1: 14,857.375 MiB used, approximately 1,453.625 MiB free
+Observed request peak:
+  GPU 0: 14,821.0 MiB
+  GPU 1: 14,859.375 MiB

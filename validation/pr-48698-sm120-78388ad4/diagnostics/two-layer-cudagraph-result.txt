@@ -1,0 +1,67 @@
+INFO 07-22 16:49:03 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 07-22 16:49:03 [vllm.py:1109] Asynchronous scheduling is enabled.
+INFO 07-22 16:49:03 [kernel.py:303] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+{
+  "same_wrapper": true,
+  "distinct_w1_storage": true,
+  "distinct_reference_max_abs": 0.022735595703125,
+  "eager": [
+    {
+      "label": "A",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.0098876953125,
+      "mean_absolute_error": 0.001942956354469061
+    },
+    {
+      "label": "B",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.01068115234375,
+      "mean_absolute_error": 0.0019462450873106718
+    },
+    {
+      "label": "A-after-B",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.0098876953125,
+      "mean_absolute_error": 0.001942956354469061
+    }
+  ],
+  "graph_replay": [
+    {
+      "label": "A",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.0098876953125,
+      "mean_absolute_error": 0.001942956354469061
+    },
+    {
+      "label": "B",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.01068115234375,
+      "mean_absolute_error": 0.0019462450873106718
+    },
+    {
+      "label": "B-repeat",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.01068115234375,
+      "mean_absolute_error": 0.0019462450873106718
+    },
+    {
+      "label": "A-after-B",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.0098876953125,
+      "mean_absolute_error": 0.001942956354469061
+    },
+    {
+      "label": "B-after-A",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.01068115234375,
+      "mean_absolute_error": 0.0019462450873106718
+    },
+    {
+      "label": "A-final",
+      "passed_atol_0.2_rtol_0.2": true,
+      "maximum_absolute_error": 0.0098876953125,
+      "mean_absolute_error": 0.001942956354469061
+    }
+  ],
+  "all_passed": true
+}

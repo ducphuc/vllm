@@ -1,0 +1,29 @@
+Sources:
+  pr-48698-sm120-validation/78388ad4a/stability-soak.log
+  pr-48698-sm120-validation/78388ad4a/stability.md
+Transformation: compact selection of exact summary fields and final telemetry.
+
+{
+  "request_count": 145,
+  "failure_count": 0,
+  "latency_mean_seconds": 0.1151536152620824,
+  "latency_median_seconds": 0.1086896170018008,
+  "latency_max_seconds": 0.21189174299797742,
+  "baseline_gpu_used_mib": [14821.0, 14857.375],
+  "baseline_server_tree_rss_mib": 11585.48046875,
+  "after_145_gpu_used_mib": [14821.0, 14857.375],
+  "after_145_server_tree_rss_mib": 11585.69140625,
+  "preemptions_total": 0.0,
+  "failures": []
+}
+
+Workload:
+  5 warm-up exact-output requests
+  100 sequential exact-output requests
+  20 batches of 2 concurrent exact-output requests
+
+Result:
+  145/145 HTTP 200, completed, exactly "Understood"
+  zero failures
+  zero preemptions
+  flat GPU-memory checkpoints every ten requests

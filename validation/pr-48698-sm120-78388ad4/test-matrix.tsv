@@ -1,0 +1,19 @@
+test	backend	transport	repetitions	result	source evidence path
+exact-base startup	FLASHINFER_B12X	process	1	FAIL_EXPECTED_PER_LAYER_WORKSPACE_OOM	log-excerpts/base-oom.txt
+exact-head startup	FLASHINFER_B12X	process	1	PASS_HEALTHY	log-excerpts/pr-head-startup.txt
+CPU ownership and DP-capacity contracts	shared-wrapper	pytest	4	PASS_4_OF_4	result.md
+full SM120 numerical matrix	FLASHINFER_B12X	pytest	48	PASS_48_OF_48	result.md
+server graph capture and shape alternation	FLASHINFER_B12X	Responses API	11	PASS_11_OF_11	log-excerpts/cudagraph-capture.txt
+two-layer distinct-weight eager and graph replay	FLASHINFER_B12X	CUDA eager/graph	9	PASS_9_OF_9	diagnostics/two-layer-cudagraph-result.txt
+exact-output stability	FLASHINFER_B12X	Responses API JSON/concurrent	145	PASS_145_OF_145	log-excerpts/stability.txt
+CUMEM level-1 sleep/wake	FLASHINFER_B12X	HTTP lifecycle	2	PASS_2_OF_2	log-excerpts/sleep-wake.txt
+forced tool call	FLASHINFER_B12X	JSON and SSE	2	PASS_2_OF_2	log-excerpts/tool-calls.txt
+forced tool call	FLASHINFER_CUTLASS	JSON and SSE	2	PASS_2_OF_2	log-excerpts/tool-calls.txt
+automatic tool selection	FLASHINFER_B12X	JSON and SSE	6	PASS_6_OF_6	log-excerpts/tool-calls.txt
+automatic tool selection	FLASHINFER_CUTLASS	JSON and SSE	6	PASS_6_OF_6	log-excerpts/tool-calls.txt
+reasoning completion at 32768	FLASHINFER_B12X	JSON and SSE	2	PASS_2_OF_2	serving-rerun.md
+reasoning completion at 32768	FLASHINFER_CUTLASS	JSON and SSE	2	PASS_2_OF_2	serving-rerun.md
+matched 1024-token decode	FLASHINFER_B12X	SSE	10	PASS_NO_PREEMPTIONS	benchmark-summary.tsv
+matched 1024-token decode	FLASHINFER_CUTLASS	SSE	10	PASS_NO_PREEMPTIONS	benchmark-summary.tsv
+NVIDIA ModelOpt startup	FLASHINFER_B12X	process/API	1	PASS_STARTUP_MEMORY_ONLY	log-excerpts/modelopt-startup.txt
+real DP2 runtime	not run	not run	0	NOT_TESTED_HARDWARE_CAPACITY_LIMIT	README.md

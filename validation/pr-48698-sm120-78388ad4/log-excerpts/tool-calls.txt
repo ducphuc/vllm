@@ -1,0 +1,23 @@
+Sources:
+  serving-valid-output-budget-rerun/response-matrix.tsv
+  serving-valid-output-budget-rerun/result.md
+Transformation: exact tool-call rows reduced to backend, transport, status,
+function, arguments, terminal event, parser-error count, and classification.
+
+backend  transport  status     function     arguments                              terminal event       parser errors
+b12x     JSON       completed  get_weather  {"location":"Phoenix, Arizona"}         n/a                  0
+b12x     SSE        completed  get_weather  {"location":"Phoenix, Arizona"}         response.completed   0
+cutlass  JSON       completed  get_weather  {"location":"Phoenix, Arizona"}         n/a                  0
+cutlass  SSE        completed  get_weather  {"location":"Phoenix, Arizona"}         response.completed   0
+
+Forced calls: 4/4 passed.
+Automatic calls: 12/12 passed.
+Automatic-selection misses: 0.
+Streaming duplicate terminal events: 0.
+Tool-parser, Responses API, worker, CUDA, or NCCL failures: 0.
+
+Original 192-token request:
+  HTTP 200
+  status: incomplete
+  incomplete reason: max_output_tokens
+  corrected classification: INCONCLUSIVE — output budget exhausted

@@ -1,0 +1,28 @@
+Sources:
+  pr-48698-sm120-validation/78388ad4a/nvidia-server.log
+  pr-48698-sm120-validation/78388ad4a/nvidia-model-limited-validation.md
+Sanitization: hostname, PIDs, local model path, and repetitive candidate lists
+omitted.
+
+Classification: STARTUP/MEMORY VALIDATION ONLY — CORRECTNESS NOT ESTABLISHED
+
+07-22 16:57:31 [NCCL rank 0] Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM
+07-22 16:57:31 [NCCL rank 1] Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM
+07-22 16:57:31 [Worker_TP0] Using 'FLASHINFER_B12X' NvFp4 MoE backend
+07-22 16:58:16 [Worker_TP0] Model loading took 10.19 GiB memory and 44.448727 seconds
+07-22 17:04:10 [EngineCore] GPU KV cache size: 504,428 tokens
+07-22 17:04:10 [EngineCore] Maximum concurrency for 262,144 tokens per request: 1.92x
+07-22 17:05:08 [Worker_TP0] Graph capturing finished in 2 secs, took 0.45 GiB
+[APIServer] Application startup complete.
+
+Steady GPU memory before API request:
+  GPU 0: 14,407 MiB
+  GPU 1: 14,439 MiB
+
+Startup-trace peak:
+  GPU 0: 15,233.0 MiB
+  GPU 1: 15,267.375 MiB
+
+The B12x call site did not propagate quant_mode="w4a16" and
+source_format="modelopt" to FlashInfer 0.6.14. No numerical correctness claim
+is made.

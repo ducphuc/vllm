@@ -1,0 +1,3 @@
+backend	trials	workload	mean decode tok/s	mean TTFT seconds	KV tokens	KV GiB	source evidence path
+FLASHINFER_B12X	10	matched single-stream batch-one exactly 1024 generated tokens	182.4556	0.09653	484569	2.44	comparison.md
+FLASHINFER_CUTLASS	10	matched single-stream batch-one exactly 1024 generated tokens	163.5702	0.09661	464709	2.34	comparison.md

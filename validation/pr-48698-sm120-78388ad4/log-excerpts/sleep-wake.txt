@@ -1,0 +1,34 @@
+Sources:
+  pr-48698-sm120-validation/78388ad4a/lifecycle-sleep-server.log
+  pr-48698-sm120-validation/78388ad4a/lifecycle-validation.md
+Sanitization: PIDs and loopback client ports omitted.
+
+07-22 16:51:49 [APIServer] Enabling cumem allocator because sleep mode requires it.
+07-22 16:53:53 [Worker_TP0] Graph capturing finished in 2 secs, took 0.45 GiB
+[APIServer] Application startup complete.
+
+First level-1 cycle:
+07-22 16:54:41 [Worker_TP0] Using sleep-mode backend: cumem
+07-22 16:54:41 [Worker_TP1] Using sleep-mode backend: cumem
+07-22 16:54:45 [Worker_TP0] CuMemAllocator: sleep freed 12.78 GiB memory in total,
+  of which 10.34 GiB is backed up in CPU and the rest 2.44 GiB is discarded directly.
+07-22 16:54:45 [Worker_TP1] CuMemAllocator: sleep freed 12.81 GiB memory in total,
+  of which 10.37 GiB is backed up in CPU and the rest 2.44 GiB is discarded directly.
+07-22 16:54:45 [EngineCore] It took 3.834928 seconds to fall asleep.
+[APIServer] POST /sleep?level=1&mode=abort HTTP/1.1 200 OK
+07-22 16:55:22 [EngineCore] It took 0.939325 seconds to wake up tags {'weights', 'kv_cache'}.
+[APIServer] POST /wake_up HTTP/1.1 200 OK
+
+Second level-1 cycle:
+07-22 16:56:07 [Worker_TP0] CuMemAllocator: sleep freed 12.78 GiB memory in total,
+  of which 10.34 GiB is backed up in CPU and the rest 2.44 GiB is discarded directly.
+07-22 16:56:07 [Worker_TP1] CuMemAllocator: sleep freed 12.81 GiB memory in total,
+  of which 10.37 GiB is backed up in CPU and the rest 2.44 GiB is discarded directly.
+07-22 16:56:07 [EngineCore] It took 0.822539 seconds to fall asleep.
+[APIServer] POST /sleep?level=1&mode=abort HTTP/1.1 200 OK
+07-22 16:56:08 [EngineCore] It took 0.845276 seconds to wake up tags {'weights', 'kv_cache'}.
+[APIServer] POST /wake_up HTTP/1.1 200 OK
+
+Recorded deterministic temperature-zero final text before and after the second
+cycle: "Understood."
+Stale-pointer, graph-replay, workspace-lifetime, or worker failures: 0.

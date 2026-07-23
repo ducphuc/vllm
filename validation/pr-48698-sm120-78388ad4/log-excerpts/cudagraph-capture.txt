@@ -1,0 +1,26 @@
+Sources:
+  pr-48698-sm120-validation/78388ad4a/pr-head-server.log
+  pr-48698-sm120-validation/78388ad4a/graph-shape-api-test.log
+  pr-48698-sm120-validation/78388ad4a/cuda-graph-validation.md
+Sanitization: PIDs and progress-bar control characters omitted; API output
+collapsed to the recorded per-round result.
+
+Captured server shapes:
+  PIECEWISE mixed prefill/decode: 1, 2, 4
+  FULL decode: 1, 2
+07-22 16:17:04 [Worker_TP0] Graph capturing finished in 2 secs, took 0.45 GiB
+
+Alternating request widths:
+  round 1: width 1, 1/1 completed exactly "Understood"
+  round 2: width 3, 3/3 completed exactly "Understood"
+  round 3: width 1, 1/1 completed exactly "Understood"
+  round 4: width 2, 2/2 completed exactly "Understood"
+  round 5: width 1, 1/1 completed exactly "Understood"
+  round 6: width 3, 3/3 completed exactly "Understood"
+
+Total: 11/11 HTTP 200, completed, exact output.
+Observed graph replay, parser, state, or worker failures: 0.
+
+The separately published two-layer diagnostic captured both A and B through
+one wrapper and replayed A -> B -> B -> A -> B -> A. All outputs matched their
+independent BF16 references.
